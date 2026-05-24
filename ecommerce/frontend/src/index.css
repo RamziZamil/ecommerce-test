@@ -1,0 +1,355 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* Classic vintage palette — espresso, burgundy, antique gold, parchment */
+@theme {
+  --color-brand: #4a3728;
+  --color-brand-light: #6b5344;
+  --color-brand-dark: #3d2e22;
+  --color-accent: #b8956a;
+  --color-accent-light: #d4c4a8;
+  --color-accent-dark: #96784f;
+  --color-burgundy: #6b3d3d;
+  --color-burgundy-light: #8a5555;
+  --color-muted: #9a8f84;
+  --color-muted-dark: #736a62;
+  --color-cream: #f7f3eb;
+  --color-parchment: #ede6da;
+  --color-ink: #2a2420;
+}
+
+.font-display {
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  font-family: "DM Sans", system-ui, sans-serif;
+}
+
+/* Hero — left text panel background */
+@keyframes heroSilkFlow {
+  0% { stroke-dashoffset: 1400; opacity: 0.28; }
+  50% { stroke-dashoffset: 0; opacity: 0.62; }
+  100% { stroke-dashoffset: -1400; opacity: 0.28; }
+}
+
+@keyframes heroWeaveDrift {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 48px 48px, 48px 48px; }
+}
+
+@keyframes heroSoftGleam {
+  0% { transform: translateX(-80%); opacity: 0.35; }
+  50% { transform: translateX(120%); opacity: 0.75; }
+  100% { transform: translateX(320%); opacity: 0.35; }
+}
+
+@keyframes heroGrainShift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(1%, -1%); }
+}
+
+.hero-silk-thread {
+  stroke-dasharray: 1400;
+  animation: heroSilkFlow 26s ease-in-out infinite;
+}
+
+.hero-silk-thread--slow {
+  animation-duration: 34s;
+  animation-delay: -6s;
+}
+
+.hero-silk-thread--reverse {
+  animation-direction: reverse;
+  animation-duration: 30s;
+}
+
+.hero-weave {
+  opacity: 0.3;
+  background-image:
+    linear-gradient(rgba(74, 55, 40, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 55, 40, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: heroWeaveDrift 45s linear infinite;
+}
+
+.hero-soft-gleam::before {
+  content: "";
+  position: absolute;
+  top: -25%;
+  left: -50%;
+  width: 50%;
+  height: 150%;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 247, 235, 0.1) 45%,
+    rgba(212, 196, 168, 0.32) 50%,
+    rgba(255, 247, 235, 0.1) 55%,
+    transparent 65%
+  );
+  animation: heroSoftGleam 16s ease-in-out infinite;
+}
+
+.hero-grain::before {
+  content: "";
+  position: absolute;
+  inset: -100%;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: heroGrainShift 8s steps(3) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-silk-thread,
+  .hero-weave,
+  .hero-soft-gleam::before,
+  .hero-grain::before,
+  .section-weave,
+  .section-soft-gleam::before,
+  .section-marquee-shine::before,
+  .section-brand-gleam::before,
+  .section-silk-thread,
+  .section-grain::before,
+  .section-weave--diag,
+  .section-marquee-shine--alt::before,
+  .section-brand-gleam--alt::before,
+  .section-soft-gleam--alt::before,
+  .cta-star {
+    animation: none;
+  }
+}
+
+/* ——— Home section backgrounds ——— */
+@keyframes sectionWeaveDrift {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 40px 40px, 40px 40px; }
+}
+
+@keyframes sectionSoftGleam {
+  0% { transform: translateX(-60%); opacity: 0.3; }
+  50% { transform: translateX(100%); opacity: 0.7; }
+  100% { transform: translateX(260%); opacity: 0.3; }
+}
+
+@keyframes sectionSoftGleamAlt {
+  0% { transform: translateX(80%) rotate(-6deg); opacity: 0.2; }
+  50% { transform: translateX(-60%) rotate(-6deg); opacity: 0.5; }
+  100% { transform: translateX(-200%) rotate(-6deg); opacity: 0.2; }
+}
+
+@keyframes sectionSilkFlow {
+  0% { stroke-dashoffset: 900; opacity: 0.28; }
+  50% { stroke-dashoffset: 0; opacity: 0.68; }
+  100% { stroke-dashoffset: -900; opacity: 0.28; }
+}
+
+@keyframes sectionMarqueeShine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+@keyframes sectionBrandGleam {
+  0%, 100% { opacity: 0.2; transform: translateX(-35%) skewX(-8deg); }
+  50% { opacity: 0.5; transform: translateX(35%) skewX(-8deg); }
+}
+
+@keyframes sectionBrandGleamAlt {
+  0%, 100% { opacity: 0.1; transform: translateX(40%) skewX(6deg); }
+  50% { opacity: 0.3; transform: translateX(-40%) skewX(6deg); }
+}
+
+@keyframes sectionGrainShift {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(0.8%, -0.8%); }
+}
+
+.section-weave {
+  opacity: 0.38;
+  background-image:
+    linear-gradient(rgba(74, 55, 40, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 55, 40, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+  animation: sectionWeaveDrift 42s linear infinite;
+}
+
+.section-weave--diag {
+  opacity: 0.22;
+  background-size: 32px 32px;
+  transform: rotate(14deg) scale(1.15);
+  animation: sectionWeaveDrift 36s linear infinite reverse;
+}
+
+.section-weave--light {
+  opacity: 0.4;
+  animation-duration: 35s;
+}
+
+.section-weave--parchment {
+  opacity: 0.35;
+  animation-duration: 55s;
+  animation-direction: reverse;
+}
+
+.section-weave--on-dark {
+  opacity: 0.12;
+  background-image:
+    linear-gradient(rgba(255, 247, 235, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 247, 235, 0.06) 1px, transparent 1px);
+}
+
+.section-soft-gleam::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -40%;
+  width: 45%;
+  height: 140%;
+  background: linear-gradient(
+    100deg,
+    transparent 40%,
+    rgba(255, 247, 235, 0.08) 48%,
+    rgba(212, 196, 168, 0.22) 50%,
+    rgba(255, 247, 235, 0.08) 52%,
+    transparent 60%
+  );
+  animation: sectionSoftGleam 20s ease-in-out infinite;
+}
+
+.section-soft-gleam--slow::before {
+  animation-duration: 26s;
+  animation-delay: -8s;
+}
+
+.section-soft-gleam--alt::before {
+  content: "";
+  position: absolute;
+  top: -15%;
+  right: -45%;
+  width: 42%;
+  height: 130%;
+  background: linear-gradient(
+    -95deg,
+    transparent 38%,
+    rgba(212, 196, 168, 0.18) 50%,
+    transparent 62%
+  );
+  animation: sectionSoftGleamAlt 22s ease-in-out infinite;
+  animation-delay: -5s;
+}
+
+.section-marquee-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(184, 149, 106, 0.2) 45%,
+    rgba(255, 247, 235, 0.35) 50%,
+    rgba(184, 149, 106, 0.2) 55%,
+    transparent
+  );
+  width: 50%;
+  animation: sectionMarqueeShine 7s ease-in-out infinite;
+}
+
+.section-marquee-shine--alt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(74, 55, 40, 0.08) 48%,
+    transparent
+  );
+  width: 35%;
+  animation: sectionMarqueeShine 11s ease-in-out infinite reverse;
+  animation-delay: -3s;
+}
+
+.section-brand-gleam::before {
+  content: "";
+  position: absolute;
+  inset: -20% -30%;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 247, 235, 0.12) 48%,
+    rgba(212, 196, 168, 0.28) 50%,
+    transparent 65%
+  );
+  animation: sectionBrandGleam 12s ease-in-out infinite;
+}
+
+.section-brand-gleam--alt::before {
+  content: "";
+  position: absolute;
+  inset: -30% -20%;
+  background: linear-gradient(
+    -75deg,
+    transparent 40%,
+    rgba(247, 243, 235, 0.1) 50%,
+    transparent 60%
+  );
+  animation: sectionBrandGleamAlt 16s ease-in-out infinite;
+}
+
+/* CTA sprinkling stars */
+.cta-star {
+  display: block;
+  background: linear-gradient(135deg, #f7f3eb 0%, #d4c4a8 50%, #f7f3eb 100%);
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+  box-shadow:
+    0 0 6px rgba(247, 243, 235, 0.9),
+    0 0 12px rgba(212, 196, 168, 0.5);
+}
+
+.section-silk-thread {
+  stroke-dasharray: 900;
+  animation: sectionSilkFlow 30s ease-in-out infinite;
+}
+
+.section-silk-thread--slow {
+  animation-duration: 38s;
+  animation-delay: -10s;
+}
+
+.section-silk-thread--reverse {
+  animation-direction: reverse;
+  animation-duration: 34s;
+}
+
+.section-silk-thread--delay {
+  animation-duration: 28s;
+  animation-delay: -14s;
+}
+
+.section-silk-thread--on-dark {
+  stroke-dasharray: 700;
+  animation: sectionSilkFlow 24s ease-in-out infinite;
+}
+
+.section-grain::before {
+  content: "";
+  position: absolute;
+  inset: -80%;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: sectionGrainShift 10s steps(3) infinite;
+}
